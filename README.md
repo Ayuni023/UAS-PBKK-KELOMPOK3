@@ -22,3 +22,11 @@ Aplikasi web berbasis **Laravel 13 (Monolitik MVC + Tailwind CSS)** untuk mentra
     git clone <URL_REPOSITORY_GITHUB>
     cd andilyat-laundry
     ```
+
+## Pengujian Otomatis
+
+Jalankan seluruh skenario pengujian otomatis (PHPUnit) dengan perintah:
+
+```bash
+php artisan test
+```

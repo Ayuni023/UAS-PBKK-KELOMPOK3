@@ -30,3 +30,7 @@ Jalankan seluruh skenario pengujian otomatis (PHPUnit) dengan perintah:
 ```bash
 php artisan test
 ```
+
+## Uji Pengguna & Efektivitas
+
+Hasil pengukuran perbandingan metode manual vs aplikasi web pada 2 peserta tersedia di [Catatan Uji Pengguna](docs/hasil-uji-pengguna.md).

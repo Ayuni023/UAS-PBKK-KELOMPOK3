@@ -1,9 +1,44 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/* Revisi UI (Masukan P2): Pembeda visual header, baris selang-seling, dan batas kolom tabel */
+table thead tr {
+    background-color: #e2e8f0;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+table thead th {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 150ms ease;
+}
+
+table tbody tr:hover {
+    background-color: #e0f2fe;
+}
+
+table th:not(:last-child),
+table td:not(:last-child) {
+    border-right: 1px solid #e2e8f0;
 }

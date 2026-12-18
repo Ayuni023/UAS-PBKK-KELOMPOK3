@@ -42,9 +42,7 @@
                 </a>
 
                 @if (auth()->user()->isOwner())
-                    <p class="px-3 pt-5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        Khusus Pemilik
-                    </p>
+                    <div class="my-3 border-t border-slate-200"></div>
 
                     @php $hasRestock = Route::has('restock.index'); @endphp
                     <a href="{{ $hasRestock ? route('restock.index') : '#' }}"

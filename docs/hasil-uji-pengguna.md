@@ -57,3 +57,12 @@ _Definisi kesalahan: pada metode manual, kesalahan mencakup salah hitung dan sal
 1. Menggunakan dataset sintetis/anonim, bukan catatan transaksi riil harian usaha.
 2. Skala uji terbatas pada 2 peserta dalam kondisi simulasi terarah (bukan saat jam sibuk antrean pelanggan sungguhan).
 3. Deployment bersifat lokal di satu perangkat dan belum mencakup integrasi kasir koin (POS) maupun sensor mesin.
+
+## Log Revisi Berbukti (Tindak Lanjut Umpan Balik)
+
+| No  | Sumber Temuan        | Perbaikan yang Dilakukan                                                                                                                                              | File yang Diubah                        | Verifikasi                                                                                                                         |
+| :-: | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+|  1  | P1 (Sidebar kiri)    | Menghapus teks label `Khusus Pemilik` pada sidebar navigasi dan menggantinya dengan garis pemisah tipis tanpa mengubah otorisasi `isOwner()` / `role:owner`.          | `resources/views/layouts/app.blade.php` | Tampilan sidebar lebih bersih; akun Penjaga tetap ditolak `403` pada rute Pemilik (`php artisan test` PASS).                       |
+|  2  | P2 (Kejelasan tabel) | Menambahkan pembeda visual terpusat pada seluruh tabel: header lebih kontras, warna baris selang-seling (_zebra striping_), pemisah kolom tipis, dan sorotan _hover_. | `resources/css/app.css`                 | Seluruh tabel di Dashboard, Master Data, Transaksi, dan Asisten Restock lebih mudah dipindai; 11/11 pengujian otomatis tetap PASS. |
+
+![Bukti Tampilan Sesudah Revisi](bukti-sesudah-revisi.png)

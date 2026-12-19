@@ -19,7 +19,7 @@
                         name="code"
                         value="{{ old('code') }}"
                         required
-                        placeholder="BH-007"
+                        placeholder="INV-007"
                         class="w-full rounded-lg border px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 {{ $errors->has('code') ? 'border-rose-400 focus:border-rose-500' : 'border-slate-300 focus:border-blue-500' }}"
                     >
                     @error('code')

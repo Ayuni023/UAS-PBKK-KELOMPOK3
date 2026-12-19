@@ -1,44 +1,230 @@
 @import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
-@theme {
-    --font-sans:
-        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-        "Noto Color Emoji";
+:root {
+    --espresso-950: #3e2616;
+    --espresso-900: #613f27; /* Palet 4: Deep Espresso */
+    --chestnut-700: #84634d; /* Palet 1: Warm Chestnut */
+    --caramel-600: #9d6e48; /* Palet 3: Caramel Bronze */
+    --taupe-400: #ae9e98; /* Palet 5: Warm Taupe */
+    --silver-300: #b9b8c0; /* Palet 2: Cool Silver Grey */
+    --canvas-bg: #f6f3ef; /* Latar hangat bersih */
+    --card-border: #e5dcd5;
 }
 
-/* Revisi UI (Masukan P2): Pembeda visual header, baris selang-seling, dan batas kolom tabel */
-table thead tr {
-    background-color: #e2e8f0;
-    border-bottom: 2px solid #cbd5e1;
+body {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--canvas-bg);
+    color: #2c1d13;
 }
 
-table thead th {
-    color: #1e293b;
+.font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* --- SIDEBAR & GLASSMORPHISM (Gaya Referensi) --- */
+.espresso-sidebar {
+    background: linear-gradient(175deg, #4b2f1b 0%, #613f27 52%, #3e2616 100%);
+    box-shadow: 6px 0 30px rgba(62, 38, 22, 0.16);
+}
+
+.nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.68rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    border: 1px solid transparent;
+    transition: all 200ms ease;
+}
+
+.nav-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.nav-pill-active {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.nav-icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.nav-pill-active .nav-icon-circle {
+    background: #ffffff;
+    color: var(--espresso-900);
+}
+
+.glass-topbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* --- OTOMATIS SELARASKAN WARNA KARTU, TOMBOL, & INPUT DI SEMUA HALAMAN --- */
+.theme-espresso .bg-white {
+    border-color: var(--card-border);
+}
+
+.theme-espresso .rounded-xl,
+.theme-espresso .rounded-2xl {
+    box-shadow: 0 4px 20px -4px rgba(97, 63, 39, 0.06);
+}
+
+/* Ubah tombol primer biru/indigo/slate lama -> Pill Cokelat Espresso & Caramel */
+.theme-espresso button[type="submit"],
+.theme-espresso a.bg-blue-600,
+.theme-espresso button.bg-blue-600,
+.theme-espresso a.bg-indigo-600,
+.theme-espresso button.bg-indigo-600,
+.theme-espresso a.bg-sky-600,
+.theme-espresso button.bg-sky-600,
+.theme-espresso a.bg-slate-900,
+.theme-espresso button.bg-slate-900 {
+    background-color: var(--espresso-900);
+    color: #ffffff;
+    border-radius: 9999px;
+    transition: all 180ms ease;
+    box-shadow: 0 4px 12px rgba(97, 63, 39, 0.22);
+}
+
+.theme-espresso button[type="submit"]:hover,
+.theme-espresso a.bg-blue-600:hover,
+.theme-espresso button.bg-blue-600:hover,
+.theme-espresso a.bg-indigo-600:hover,
+.theme-espresso button.bg-indigo-600:hover,
+.theme-espresso a.bg-sky-600:hover,
+.theme-espresso button.bg-sky-600:hover,
+.theme-espresso a.bg-slate-900:hover,
+.theme-espresso button.bg-slate-900:hover {
+    background-color: var(--caramel-600);
+    transform: translateY(-1px);
+}
+
+/* Pastikan tombol hapus merah tetap merah (tidak tertimpa cokelat) */
+.theme-espresso button.bg-red-600,
+.theme-espresso button.bg-rose-600,
+.theme-espresso button.text-red-600,
+.theme-espresso button.text-rose-600 {
+    background-color: transparent;
+    box-shadow: none;
+}
+.theme-espresso button.bg-red-600 {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+.theme-espresso button.bg-rose-600 {
+    background-color: #e11d48;
+    color: #ffffff;
+}
+.theme-espresso button.text-red-600 {
+    color: #dc2626;
+}
+.theme-espresso button.text-rose-600 {
+    color: #e11d48;
+}
+
+/* Tautan aksen biru -> Caramel Bronze */
+.theme-espresso a.text-blue-600,
+.theme-espresso a.text-indigo-600,
+.theme-espresso .text-blue-600 {
+    color: var(--caramel-600);
+}
+.theme-espresso a.text-blue-600:hover,
+.theme-espresso a.text-indigo-600:hover {
+    color: var(--espresso-900);
+}
+
+/* Input, Select, Textarea lebih lembut & rapi */
+.theme-espresso input:not([type="checkbox"]):not([type="radio"]),
+.theme-espresso select,
+.theme-espresso textarea {
+    border-color: #d9cec7;
+    border-radius: 0.75rem;
+    background-color: #fffefd;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.theme-espresso input:focus,
+.theme-espresso select:focus,
+.theme-espresso textarea:focus {
+    outline: none;
+    border-color: var(--caramel-600);
+    box-shadow: 0 0 0 3px rgba(157, 110, 72, 0.2);
+}
+
+/* --- TABEL TEMA COKELAT + ZEBRA STRIPING (Revisi P2 Tetap Terjaga!) --- */
+.theme-espresso table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.theme-espresso table thead tr {
+    background-color: #eae1d9;
+    border-bottom: 2px solid #d3c3b6;
+}
+
+.theme-espresso table thead th {
+    color: #4a2f1c;
     font-weight: 700;
+    letter-spacing: 0.03em;
 }
 
-table tbody tr:nth-child(odd) {
+.theme-espresso table tbody tr:nth-child(odd) {
     background-color: #ffffff;
 }
 
-table tbody tr:nth-child(even) {
-    background-color: #f1f5f9;
+.theme-espresso table tbody tr:nth-child(even) {
+    background-color: #f6f1ec;
 }
 
-table tbody tr {
-    border-bottom: 1px solid #e2e8f0;
+.theme-espresso table tbody tr {
+    border-bottom: 1px solid #eae1d9;
     transition: background-color 150ms ease;
 }
 
-table tbody tr:hover {
-    background-color: #e0f2fe;
+.theme-espresso table tbody tr:hover {
+    background-color: #efe5dc;
 }
 
-table th:not(:last-child),
-table td:not(:last-child) {
-    border-right: 1px solid #e2e8f0;
+.theme-espresso table th:not(:last-child),
+.theme-espresso table td:not(:last-child) {
+    border-right: 1px solid #eae1d9;
+}
+/* Jarak lega antar kartu & tabel utama (aman untuk grid KPI horizontal) */
+.theme-espresso main > .bg-white + .bg-white,
+.theme-espresso main > .grid + .bg-white,
+.theme-espresso main > .bg-white + .grid,
+.theme-espresso main > div:not(.grid) > .bg-white + .bg-white,
+.theme-espresso main > div:not(.grid) > .grid + .bg-white,
+.theme-espresso main > div:not(.grid) > .bg-white + .grid {
+    margin-top: 2rem;
 }

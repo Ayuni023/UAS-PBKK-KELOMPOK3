@@ -47,7 +47,7 @@ class InventorySystemTest extends TestCase
         $supply = Supply::create([
             'category_id' => $category->id,
             'supplier_id' => $supplier->id,
-            'code' => 'BH-001',
+            'code' => 'INV-001',
             'name' => 'Gas LPG 12kg',
             'unit' => 'tabung',
             'current_stock' => 5.00,
@@ -104,7 +104,7 @@ class InventorySystemTest extends TestCase
         $data = $this->createMasterFixture();
 
         $response = $this->actingAs($data['owner'])->post(route('supplies.store'), [
-            'code' => 'BH-002',
+            'code' => 'INV-002',
             'name' => 'Deterjen Cair',
             'category_id' => $data['category']->id,
             'supplier_id' => $data['supplier']->id,
@@ -116,7 +116,7 @@ class InventorySystemTest extends TestCase
 
         $response->assertRedirect(route('supplies.index'));
         $this->assertDatabaseHas('supplies', [
-            'code' => 'BH-002',
+            'code' => 'INV-002',
             'name' => 'Deterjen Cair',
             'current_stock' => 10.00,
         ]);

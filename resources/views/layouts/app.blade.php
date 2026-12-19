@@ -3,125 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') — Andilyat Coin Laundry</title>
+    <title>@yield('title', 'Andilyat Coin Laundry — Inventaris & Restock')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800">
-    <div class="min-h-screen flex">
-        {{-- Sidebar Kiri --}}
-        <aside class="w-64 bg-slate-900 text-slate-200 flex flex-col shrink-0">
-            <div class="px-6 py-5 border-b border-slate-800">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm">
-                        AL
-                    </div>
+<body class="theme-espresso antialiased min-h-screen text-[#2C1D13]">
+
+<div class="min-h-screen flex">
+    {{-- Overlay Mobile --}}
+    <div id="sidebar-overlay" onclick="toggleSidebar()"
+         class="fixed inset-0 bg-[#3E2616]/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    {{-- SIDEBAR KIRI: Deep Espresso & Glass Pill Navigation --}}
+    <aside id="app-sidebar"
+           class="espresso-sidebar fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 flex flex-col justify-between text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-hidden">
+
+        {{-- Dekorasi Lingkaran Tipis (Terinspirasi Gaya Referensi) --}}
+        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full border border-white/10"></div>
+        <div class="pointer-events-none absolute bottom-24 -left-24 w-56 h-56 rounded-full border border-white/8"></div>
+
+        <div class="relative z-10 flex flex-col h-full overflow-y-auto px-5 py-6">
+            {{-- Brand Wordmark --}}
+            <div class="flex items-center justify-between mb-8">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 group">
+                    <span class="w-10 h-10 rounded-full bg-white/15 border border-white/25 backdrop-blur-md flex items-center justify-center shadow-sm group-hover:bg-white/25 transition">
+                        <i class="ri-t-shirt-air-line text-xl text-white"></i>
+                    </span>
                     <div>
-                        <p class="font-bold text-white leading-tight text-sm">Andilyat Laundry</p>
-                        <p class="text-xs text-slate-400">Inventaris & Restock</p>
+                        <span class="block text-sm font-bold tracking-[0.22em] uppercase text-white leading-none">ANDILYAT</span>
+                        <span class="block text-[11px] tracking-[0.14em] uppercase text-[#D8C9BF] mt-1">Coin Laundry</span>
                     </div>
-                </div>
+                </a>
+                <button type="button" onclick="toggleSidebar()" class="lg:hidden text-white/80 hover:text-white p-1">
+                    <i class="ri-close-line text-xl"></i>
+                </button>
             </div>
 
-            <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
-                <p class="px-3 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Operasional
-                </p>
-
+            {{-- Navigasi Utama --}}
+            <nav class="space-y-2 flex-1">
                 <a href="{{ route('dashboard') }}"
-                   class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                    <span>Dashboard Stok</span>
+                   class="nav-pill {{ request()->routeIs('dashboard') ? 'nav-pill-active' : '' }}">
+                    <span class="nav-icon-circle"><i class="ri-dashboard-3-line"></i></span>
+                    <span>Dashboard</span>
                 </a>
 
-                @php $hasTransactions = Route::has('transactions.index'); @endphp
-                <a href="{{ $hasTransactions ? route('transactions.index') : '#' }}"
-                   class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('transactions.*') ? 'bg-blue-600 text-white font-medium' : ($hasTransactions ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-500 cursor-not-allowed') }}">
+                <a href="{{ route('transactions.index') }}"
+                   class="nav-pill {{ request()->routeIs('transactions.*') ? 'nav-pill-active' : '' }}">
+                    <span class="nav-icon-circle"><i class="ri-arrow-left-right-line"></i></span>
                     <span>Transaksi Stok</span>
-                    @unless ($hasTransactions)
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">5F</span>
-                    @endunless
                 </a>
 
                 @if (auth()->user()->isOwner())
-                    <div class="my-3 border-t border-slate-200"></div>
+                    {{-- Pemisah tipis tanpa teks "Khusus Pemilik" (Revisi P1 tetap terjaga) --}}
+                    <div class="my-4 border-t border-white/15"></div>
 
-                    @php $hasRestock = Route::has('restock.index'); @endphp
-                    <a href="{{ $hasRestock ? route('restock.index') : '#' }}"
-                       class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('restock.*') ? 'bg-blue-600 text-white font-medium' : ($hasRestock ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-500 cursor-not-allowed') }}">
+                    <a href="{{ route('restock.index') }}"
+                       class="nav-pill {{ request()->routeIs('restock.*') ? 'nav-pill-active' : '' }}">
+                        <span class="nav-icon-circle"><i class="ri-sparkling-2-line"></i></span>
                         <span>Asisten Restock</span>
-                        @unless ($hasRestock)
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">5G</span>
-                        @endunless
                     </a>
 
-                    @php $hasSupplies = Route::has('supplies.index'); @endphp
-                    <a href="{{ $hasSupplies ? route('supplies.index') : '#' }}"
-                       class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('supplies.*') ? 'bg-blue-600 text-white font-medium' : ($hasSupplies ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-500 cursor-not-allowed') }}">
+                    <a href="{{ route('supplies.index') }}"
+                       class="nav-pill {{ request()->routeIs('supplies.*') ? 'nav-pill-active' : '' }}">
+                        <span class="nav-icon-circle"><i class="ri-archive-drawer-line"></i></span>
                         <span>Master Bahan</span>
                     </a>
 
-                    @php $hasCategories = Route::has('categories.index'); @endphp
-                    <a href="{{ $hasCategories ? route('categories.index') : '#' }}"
-                       class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('categories.*') ? 'bg-blue-600 text-white font-medium' : ($hasCategories ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-500 cursor-not-allowed') }}">
-                        <span>Master Kategori</span>
-                        @unless ($hasCategories)
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">5E</span>
-                        @endunless
+                    <a href="{{ route('suppliers.index') }}"
+                       class="nav-pill {{ request()->routeIs('suppliers.*') ? 'nav-pill-active' : '' }}">
+                        <span class="nav-icon-circle"><i class="ri-truck-line"></i></span>
+                        <span>Master Pemasok</span>
                     </a>
 
-                    @php $hasSuppliers = Route::has('suppliers.index'); @endphp
-                    <a href="{{ $hasSuppliers ? route('suppliers.index') : '#' }}"
-                       class="flex items-center justify-between px-3 py-2.5 rounded-lg transition {{ request()->routeIs('suppliers.*') ? 'bg-blue-600 text-white font-medium' : ($hasSuppliers ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-500 cursor-not-allowed') }}">
-                        <span>Master Pemasok</span>
-                        @unless ($hasSuppliers)
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">5E</span>
-                        @endunless
+                    <a href="{{ route('categories.index') }}"
+                       class="nav-pill {{ request()->routeIs('categories.*') ? 'nav-pill-active' : '' }}">
+                        <span class="nav-icon-circle"><i class="ri-price-tag-3-line"></i></span>
+                        <span>Master Kategori</span>
                     </a>
                 @endif
             </nav>
 
-            <div class="p-4 border-t border-slate-800 text-xs text-slate-400">
-                <p class="font-medium text-slate-200">{{ auth()->user()->name }}</p>
-                <p class="mt-0.5 capitalize">Peran: {{ auth()->user()->isOwner() ? 'Pemilik (Owner)' : 'Penjaga (Operator)' }}</p>
-                <form method="POST" action="{{ route('logout') }}" class="mt-3">
+            {{-- Kartu Profil Pengguna & Logout --}}
+            <div class="mt-6 pt-4 border-t border-white/15">
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md mb-3">
+                    <span class="w-9 h-9 rounded-full bg-[#9D6E48] border border-white/25 flex items-center justify-center text-white font-semibold text-sm shrink-0">
+                        <i class="{{ auth()->user()->isOwner() ? 'ri-vip-crown-2-line' : 'ri-user-3-line' }}"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-white truncate">{{ auth()->user()->name }}</p>
+                        <p class="text-[11px] text-[#D8C9BF] truncate">
+                            {{ auth()->user()->isOwner() ? 'Pemilik Usaha' : 'Penjaga Shift' }}
+                        </p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
-                            class="w-full rounded-lg bg-slate-800 hover:bg-rose-600 hover:text-white text-slate-300 py-2 text-xs font-medium transition cursor-pointer">
-                        Keluar (Logout)
+                            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white text-xs font-semibold tracking-wide transition cursor-pointer">
+                        <i class="ri-logout-circle-r-line text-sm"></i>
+                        <span>Keluar Aplikasi</span>
                     </button>
                 </form>
             </div>
-        </aside>
-
-        {{-- Konten Utama --}}
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between">
-                <div>
-                    <h1 class="text-lg font-bold text-slate-800">@yield('title', 'Dashboard')</h1>
-                    @hasSection('subtitle')
-                        <p class="text-xs text-slate-500 mt-0.5">@yield('subtitle')</p>
-                    @endif
-                </div>
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium {{ auth()->user()->isOwner() ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-slate-100 text-slate-700 border border-slate-200' }}">
-                    {{ auth()->user()->isOwner() ? 'Mode Pemilik' : 'Mode Penjaga' }}
-                </span>
-            </header>
-
-            <main class="flex-1 p-8 space-y-6">
-                @if (session('success'))
-                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div class="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-800">
-                        {{ session('error') }}
-                    </div>
-                @endif
-
-                @yield('content')
-            </main>
         </div>
+    </aside>
+
+    {{-- KONTEN UTAMA --}}
+    <div class="flex-1 flex flex-col min-w-0">
+        {{-- Topbar Glassmorphism --}}
+        <header class="glass-topbar sticky top-0 z-20 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="toggleSidebar()"
+                        class="lg:hidden w-10 h-10 rounded-full bg-[#F6F1EC] border border-[#E5DCD5] text-[#613F27] flex items-center justify-center hover:bg-[#EAE1D9] transition">
+                    <i class="ri-menu-2-line text-lg"></i>
+                </button>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold text-[#4A2F1C] truncate">
+                        @yield('title', 'Panel Operasional')
+                    </h1>
+                    <p class="text-xs text-[#84634D] hidden sm:block">
+                        Sistem Inventaris &amp; Asisten Prioritas Restock Dinamis
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <span class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F1EC] border border-[#E5DCD5] text-xs font-medium text-[#613F27]">
+                    <i class="ri-calendar-event-line text-[#9D6E48]"></i>
+                    {{ now()->translatedFormat('d M Y') }}
+                </span>
+                <a href="{{ route('transactions.index') }}"
+                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#613F27] hover:bg-[#9D6E48] text-white text-xs font-semibold shadow-sm transition">
+                    <i class="ri-add-circle-line text-sm"></i>
+                    <span class="hidden sm:inline">Catat Stok</span>
+                </a>
+            </div>
+        </header>
+
+        {{-- Area Halaman & Notifikasi Flash --}}
+        <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+            @if (session('success'))
+                <div class="mb-5 flex items-start gap-3 px-4 py-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 shadow-xs">
+                    <i class="ri-checkbox-circle-fill text-xl text-emerald-600 shrink-0 mt-0.5"></i>
+                    <div class="text-sm font-medium">{{ session('success') }}</div>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="mb-5 flex items-start gap-3 px-4 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 shadow-xs">
+                    <i class="ri-error-warning-fill text-xl text-rose-600 shrink-0 mt-0.5"></i>
+                    <div class="text-sm font-medium">{{ session('error') }}</div>
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="mb-5 flex items-start gap-3 px-4 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 shadow-xs">
+                    <i class="ri-alert-fill text-xl text-rose-600 shrink-0 mt-0.5"></i>
+                    <div class="text-sm">
+                        <p class="font-semibold mb-1">Periksa kembali isian formulir:</p>
+                        <ul class="list-disc list-inside space-y-0.5 text-rose-800">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+
+        {{-- Footer Halus --}}
+        <footer class="px-6 py-4 text-center text-xs text-[#84634D] border-t border-[#E5DCD5]/70">
+            &copy; {{ date('Y') }} UMKM Andilyat Coin Laundry &bull; Inventaris Operasional &amp; Restock Dinamis
+        </footer>
     </div>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('app-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+
+@stack('scripts')
 </body>
 </html>

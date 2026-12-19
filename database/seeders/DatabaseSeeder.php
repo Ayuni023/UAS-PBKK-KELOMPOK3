@@ -76,7 +76,7 @@ class DatabaseSeeder extends Seeder
         $gas = Supply::create([
             'category_id' => $catEnergi->id,
             'supplier_id' => $supGas->id,
-            'code' => 'BH-001',
+            'code' => 'INV-001',
             'name' => 'Gas LPG 12kg',
             'unit' => 'tabung',
             'current_stock' => 0,
@@ -87,7 +87,7 @@ class DatabaseSeeder extends Seeder
         $deterjen = Supply::create([
             'category_id' => $catCuci->id,
             'supplier_id' => $supAgen->id,
-            'code' => 'BH-002',
+            'code' => 'INV-002',
             'name' => 'Deterjen Cair Konsentrat',
             'unit' => 'liter',
             'current_stock' => 0,
@@ -98,7 +98,7 @@ class DatabaseSeeder extends Seeder
         $parfum = Supply::create([
             'category_id' => $catFinishing->id,
             'supplier_id' => $supAgen->id,
-            'code' => 'BH-003',
+            'code' => 'INV-003',
             'name' => 'Parfum Laundry Sakura',
             'unit' => 'liter',
             'current_stock' => 0,
@@ -109,7 +109,7 @@ class DatabaseSeeder extends Seeder
         $pelembut = Supply::create([
             'category_id' => $catCuci->id,
             'supplier_id' => $supAgen->id,
-            'code' => 'BH-004',
+            'code' => 'INV-004',
             'name' => 'Pelembut Pakaian',
             'unit' => 'liter',
             'current_stock' => 0,
@@ -120,7 +120,7 @@ class DatabaseSeeder extends Seeder
         $pelicin = Supply::create([
             'category_id' => $catFinishing->id,
             'supplier_id' => $supAgen->id,
-            'code' => 'BH-005',
+            'code' => 'INV-005',
             'name' => 'Pelicin Setrika Uap',
             'unit' => 'liter',
             'current_stock' => 0,
@@ -131,7 +131,7 @@ class DatabaseSeeder extends Seeder
         $plastik = Supply::create([
             'category_id' => $catKemasan->id,
             'supplier_id' => $supKemasan->id,
-            'code' => 'BH-006',
+            'code' => 'INV-006',
             'name' => 'Plastik Packing Roll',
             'unit' => 'pack',
             'current_stock' => 0,

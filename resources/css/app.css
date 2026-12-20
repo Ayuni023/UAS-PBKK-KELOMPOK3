@@ -1,6 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "remixicon/fonts/remixicon.css";
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -313,4 +313,58 @@ body {
 
     /* Halaman login: bingkai kaca muncul lembut */
     body > .relative.z-10.max-w-5xl { animation: anim-pop 650ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+}
+
+/* ==========================================================
+   TAMBAHAN: progress bar stok, badge kritis, tombol loading,
+   notifikasi auto-hilang, fokus keyboard
+   ========================================================== */
+@keyframes anim-bar-grow {
+    from { width: 0; }
+    to   { width: var(--bar-w, 100%); }
+}
+@keyframes anim-soft-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+    50%      { box-shadow: 0 0 0 5px rgba(225, 29, 72, 0); }
+}
+@keyframes anim-spin { to { transform: rotate(360deg); } }
+
+.stock-bar { width: var(--bar-w, 100%); }
+
+/* Tombol sedang memproses (dipasang oleh app.js) */
+.is-submitting {
+    opacity: 0.75;
+    cursor: wait;
+    pointer-events: none;
+}
+.is-submitting::before {
+    content: "";
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.5em;
+    vertical-align: -0.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: anim-spin 700ms linear infinite;
+}
+
+/* Notifikasi sukses menghilang halus (dipasang oleh app.js) */
+.flash-leaving {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 400ms ease, transform 400ms ease;
+}
+
+/* Fokus keyboard yang jelas (tidak muncul saat klik mouse) */
+.theme-espresso a:focus-visible,
+.theme-espresso button:focus-visible {
+    outline: 2px solid var(--caramel-600);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .stock-bar { animation: anim-bar-grow 900ms cubic-bezier(0.22, 0.8, 0.3, 1) 300ms backwards; }
+    .badge-pulse { animation: anim-soft-pulse 2.2s ease-in-out infinite; }
 }

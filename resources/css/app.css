@@ -228,3 +228,89 @@ body {
 .theme-espresso main > div:not(.grid) > .bg-white + .grid {
     margin-top: 2rem;
 }
+
+/* ==========================================================
+   ANIMASI HALUS (tambahan murni CSS — tidak mengubah style lama)
+   Semua animasi memakai fill-mode "backwards", sehingga setelah
+   selesai elemen kembali ke gaya aslinya. Aman untuk pengguna
+   yang mengaktifkan "reduce motion".
+   ========================================================== */
+@keyframes anim-fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes anim-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes anim-slide-left {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes anim-pop {
+    from { opacity: 0; transform: scale(0.97) translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Kartu & tabel muncul naik perlahan, bergiliran */
+    .theme-espresso main > .grid > .bg-white,
+    .theme-espresso main > .bg-white,
+    .theme-espresso main > div > .bg-white {
+        animation: anim-fade-up 480ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+    }
+    .theme-espresso main > .grid > .bg-white:nth-child(2) { animation-delay: 70ms; }
+    .theme-espresso main > .grid > .bg-white:nth-child(3) { animation-delay: 140ms; }
+    .theme-espresso main > .grid > .bg-white:nth-child(4) { animation-delay: 210ms; }
+    .theme-espresso main > .grid + .bg-white,
+    .theme-espresso main > .bg-white + .bg-white { animation-delay: 260ms; }
+
+    /* Kartu KPI sedikit terangkat saat disorot */
+    .theme-espresso main > .grid > .bg-white {
+        transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .theme-espresso main > .grid > .bg-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px -8px rgba(97, 63, 39, 0.18);
+    }
+
+    /* Baris tabel muncul bergiliran (hanya 10 baris pertama) */
+    .theme-espresso table tbody tr { animation: anim-fade-in 400ms ease backwards; }
+    .theme-espresso table tbody tr:nth-child(1) { animation-delay: 120ms; }
+    .theme-espresso table tbody tr:nth-child(2) { animation-delay: 170ms; }
+    .theme-espresso table tbody tr:nth-child(3) { animation-delay: 220ms; }
+    .theme-espresso table tbody tr:nth-child(4) { animation-delay: 270ms; }
+    .theme-espresso table tbody tr:nth-child(5) { animation-delay: 320ms; }
+    .theme-espresso table tbody tr:nth-child(6) { animation-delay: 370ms; }
+    .theme-espresso table tbody tr:nth-child(7) { animation-delay: 420ms; }
+    .theme-espresso table tbody tr:nth-child(8) { animation-delay: 470ms; }
+    .theme-espresso table tbody tr:nth-child(9) { animation-delay: 520ms; }
+    .theme-espresso table tbody tr:nth-child(10) { animation-delay: 570ms; }
+
+    /* Menu sidebar masuk dari kiri satu per satu */
+    .espresso-sidebar nav > a { animation: anim-slide-left 420ms ease backwards; }
+    .espresso-sidebar nav > a:nth-of-type(1) { animation-delay: 60ms; }
+    .espresso-sidebar nav > a:nth-of-type(2) { animation-delay: 120ms; }
+    .espresso-sidebar nav > a:nth-of-type(3) { animation-delay: 180ms; }
+    .espresso-sidebar nav > a:nth-of-type(4) { animation-delay: 240ms; }
+    .espresso-sidebar nav > a:nth-of-type(5) { animation-delay: 300ms; }
+    .espresso-sidebar nav > a:nth-of-type(6) { animation-delay: 360ms; }
+    .nav-pill:hover { transform: translateX(3px); }
+    .nav-icon-circle { transition: transform 200ms ease; }
+    .nav-pill:hover .nav-icon-circle { transform: scale(1.12) rotate(-6deg); }
+
+    /* Notifikasi flash (sukses / error) meluncur turun */
+    .theme-espresso main > .mb-5.rounded-2xl {
+        animation: anim-fade-up 380ms ease backwards;
+    }
+
+    /* Tombol: efek tekan halus */
+    .theme-espresso button[type="submit"]:active,
+    .theme-espresso a.bg-slate-900:active,
+    .theme-espresso a.bg-blue-600:active {
+        transform: translateY(0) scale(0.98);
+    }
+
+    /* Halaman login: bingkai kaca muncul lembut */
+    body > .relative.z-10.max-w-5xl { animation: anim-pop 650ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+}

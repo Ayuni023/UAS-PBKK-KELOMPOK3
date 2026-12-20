@@ -1,6 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "remixicon/fonts/remixicon.css";
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -227,4 +227,269 @@ body {
 .theme-espresso main > div:not(.grid) > .grid + .bg-white,
 .theme-espresso main > div:not(.grid) > .bg-white + .grid {
     margin-top: 2rem;
+}
+
+/* ==========================================================
+   ANIMASI HALUS (tambahan murni CSS — tidak mengubah style lama)
+   Semua animasi memakai fill-mode "backwards", sehingga setelah
+   selesai elemen kembali ke gaya aslinya. Aman untuk pengguna
+   yang mengaktifkan "reduce motion".
+   ========================================================== */
+@keyframes anim-fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes anim-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes anim-slide-left {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes anim-pop {
+    from { opacity: 0; transform: scale(0.97) translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Kartu & tabel muncul naik perlahan, bergiliran */
+    .theme-espresso main > .grid > .bg-white,
+    .theme-espresso main > .bg-white,
+    .theme-espresso main > div > .bg-white {
+        animation: anim-fade-up 480ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+    }
+    .theme-espresso main > .grid > .bg-white:nth-child(2) { animation-delay: 70ms; }
+    .theme-espresso main > .grid > .bg-white:nth-child(3) { animation-delay: 140ms; }
+    .theme-espresso main > .grid > .bg-white:nth-child(4) { animation-delay: 210ms; }
+    .theme-espresso main > .grid + .bg-white,
+    .theme-espresso main > .bg-white + .bg-white { animation-delay: 260ms; }
+
+    /* Kartu KPI sedikit terangkat saat disorot */
+    .theme-espresso main > .grid > .bg-white {
+        transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .theme-espresso main > .grid > .bg-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px -8px rgba(97, 63, 39, 0.18);
+    }
+
+    /* Baris tabel muncul bergiliran (hanya 10 baris pertama) */
+    .theme-espresso table tbody tr { animation: anim-fade-in 400ms ease backwards; }
+    .theme-espresso table tbody tr:nth-child(1) { animation-delay: 120ms; }
+    .theme-espresso table tbody tr:nth-child(2) { animation-delay: 170ms; }
+    .theme-espresso table tbody tr:nth-child(3) { animation-delay: 220ms; }
+    .theme-espresso table tbody tr:nth-child(4) { animation-delay: 270ms; }
+    .theme-espresso table tbody tr:nth-child(5) { animation-delay: 320ms; }
+    .theme-espresso table tbody tr:nth-child(6) { animation-delay: 370ms; }
+    .theme-espresso table tbody tr:nth-child(7) { animation-delay: 420ms; }
+    .theme-espresso table tbody tr:nth-child(8) { animation-delay: 470ms; }
+    .theme-espresso table tbody tr:nth-child(9) { animation-delay: 520ms; }
+    .theme-espresso table tbody tr:nth-child(10) { animation-delay: 570ms; }
+
+    /* Menu sidebar masuk dari kiri satu per satu */
+    .espresso-sidebar nav > a { animation: anim-slide-left 420ms ease backwards; }
+    .espresso-sidebar nav > a:nth-of-type(1) { animation-delay: 60ms; }
+    .espresso-sidebar nav > a:nth-of-type(2) { animation-delay: 120ms; }
+    .espresso-sidebar nav > a:nth-of-type(3) { animation-delay: 180ms; }
+    .espresso-sidebar nav > a:nth-of-type(4) { animation-delay: 240ms; }
+    .espresso-sidebar nav > a:nth-of-type(5) { animation-delay: 300ms; }
+    .espresso-sidebar nav > a:nth-of-type(6) { animation-delay: 360ms; }
+    .nav-pill:hover { transform: translateX(3px); }
+    .nav-icon-circle { transition: transform 200ms ease; }
+    .nav-pill:hover .nav-icon-circle { transform: scale(1.12) rotate(-6deg); }
+
+    /* Notifikasi flash (sukses / error) meluncur turun */
+    .theme-espresso main > .mb-5.rounded-2xl {
+        animation: anim-fade-up 380ms ease backwards;
+    }
+
+    /* Tombol: efek tekan halus */
+    .theme-espresso button[type="submit"]:active,
+    .theme-espresso a.bg-slate-900:active,
+    .theme-espresso a.bg-blue-600:active {
+        transform: translateY(0) scale(0.98);
+    }
+
+    /* Halaman login: bingkai kaca muncul lembut */
+    body > .relative.z-10.max-w-5xl { animation: anim-pop 650ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+}
+
+/* ==========================================================
+   TAMBAHAN: progress bar stok, badge kritis, tombol loading,
+   notifikasi auto-hilang, fokus keyboard
+   ========================================================== */
+@keyframes anim-bar-grow {
+    from { width: 0; }
+    to   { width: var(--bar-w, 100%); }
+}
+@keyframes anim-soft-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+    50%      { box-shadow: 0 0 0 5px rgba(225, 29, 72, 0); }
+}
+@keyframes anim-spin { to { transform: rotate(360deg); } }
+
+.stock-bar { width: var(--bar-w, 100%); }
+
+/* Tombol sedang memproses (dipasang oleh app.js) */
+.is-submitting {
+    opacity: 0.75;
+    cursor: wait;
+    pointer-events: none;
+}
+.is-submitting::before {
+    content: "";
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.5em;
+    vertical-align: -0.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: anim-spin 700ms linear infinite;
+}
+
+/* Notifikasi sukses menghilang halus (dipasang oleh app.js) */
+.flash-leaving {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 400ms ease, transform 400ms ease;
+}
+
+/* Fokus keyboard yang jelas (tidak muncul saat klik mouse) */
+.theme-espresso a:focus-visible,
+.theme-espresso button:focus-visible {
+    outline: 2px solid var(--caramel-600);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .stock-bar { animation: anim-bar-grow 900ms cubic-bezier(0.22, 0.8, 0.3, 1) 300ms backwards; }
+    .badge-pulse { animation: anim-soft-pulse 2.2s ease-in-out infinite; }
+}
+
+/* ==========================================================
+   HALAMAN LOGIN: kapsul fitur, getar saat gagal, validasi,
+   isi otomatis akun demo, parallax latar
+   ========================================================== */
+@keyframes anim-shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+@keyframes anim-fill-flash {
+    from { box-shadow: 0 0 0 4px rgba(157, 110, 72, 0.35); }
+    to   { box-shadow: 0 0 0 0 rgba(157, 110, 72, 0); }
+}
+
+#login-parallax { transition: transform 400ms ease-out; will-change: transform; }
+
+.login-pill { transition: transform 220ms ease, background-color 220ms ease; }
+.login-pill:hover { transform: translateX(4px); background-color: rgba(255, 255, 255, 0.2); }
+
+.field-valid   { border-color: #10b981 !important; }
+.field-invalid { border-color: #e11d48 !important; }
+.fill-flash    { animation: anim-fill-flash 700ms ease-out; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .login-shake { animation: anim-shake 520ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+    .login-pill { animation: anim-slide-left 520ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+    .login-item:nth-child(1) > .login-pill { animation-delay: 350ms; }
+    .login-item:nth-child(2) > .login-pill { animation-delay: 450ms; }
+    .login-item:nth-child(3) > .login-pill { animation-delay: 550ms; }
+}
+
+/* Akordeon fitur di halaman login */
+.feature-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 350ms ease, visibility 0s linear 350ms;
+}
+.feature-panel.open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 350ms ease, visibility 0s;
+}
+.feature-panel-inner { overflow: hidden; min-height: 0; }
+.login-item .chev { transition: transform 300ms ease; }
+.login-item.is-open .chev { transform: rotate(180deg); }
+.login-pill:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.75); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .feature-panel, .feature-panel.open, .login-item .chev { transition: none; }
+}
+
+/* ==========================================================
+   MESIN CUCI KOIN (halaman login)
+   ========================================================== */
+@keyframes anim-coin-bob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes anim-coin-fly {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    55%  { transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55 - 26px)) scale(0.85) rotate(200deg); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(420deg); opacity: 0; }
+}
+@keyframes anim-coin-pop   { from { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } to { transform: scale(1); } }
+@keyframes anim-drum-spin  { to { transform: rotate(360deg); } }
+@keyframes anim-bubble-up  { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes anim-machine-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-0.7px); } 75% { transform: translateX(0.7px); } }
+
+.coin {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    perspective: 300px;
+    cursor: pointer;
+    border-radius: 9999px;
+}
+.coin:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 3px; }
+.coin-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.coin:hover .coin-inner { transform: rotateY(180deg); }
+.coin-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: radial-gradient(circle at 30% 28%, #fff4c2 0%, #efc04f 42%, #b9831f 100%);
+    box-shadow:
+        inset 0 0 0 2.5px rgba(255, 255, 255, 0.4),
+        inset 0 0 0 4.5px rgba(122, 78, 18, 0.45),
+        0 5px 12px rgba(0, 0, 0, 0.32);
+    color: #7a4e12;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+.coin-back { transform: rotateY(180deg); font-size: 1rem; }
+.coin-hidden { visibility: hidden; pointer-events: none; }
+
+.cm-drum, .cm-bubble { transform-box: fill-box; transform-origin: center; }
+.cm-water, .cm-bubble { opacity: 0; transition: opacity 400ms ease; }
+.cm-running .cm-water { opacity: 1; }
+.cm-running .cm-bubble { opacity: 0.9; }
+.cm-running .cm-slot { fill: #f3d9bc; }
+.cm-slot { transition: fill 300ms ease; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .coin:not(.coin-hidden):not(.flying) { animation: anim-coin-bob 2.4s ease-in-out infinite; }
+    .coin.flying { animation: anim-coin-fly 700ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; pointer-events: none; }
+    .coin.coin-return { animation: anim-coin-pop 500ms ease-out; }
+    .cm-running .cm-drum { animation: anim-drum-spin 1.3s linear infinite; }
+    .cm-running .cm-b1 { animation: anim-bubble-up 1.4s ease-in infinite; }
+    .cm-running .cm-b2 { animation: anim-bubble-up 1.1s ease-in 0.3s infinite; }
+    .cm-running .cm-b3 { animation: anim-bubble-up 1.6s ease-in 0.6s infinite; }
+    .cm-machine.cm-running { animation: anim-machine-shake 0.28s linear infinite; }
 }

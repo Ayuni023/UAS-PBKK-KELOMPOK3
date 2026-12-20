@@ -66,6 +66,21 @@
                             <td class="px-6 py-3.5 text-right font-medium">
                                 {{ number_format((float) $supply->current_stock, 2) }} / {{ number_format((float) $supply->min_stock, 2) }}
                                 <span class="text-xs font-normal text-slate-500">{{ $supply->unit }}</span>
+                                @php
+                                    // Batang penuh = stok sudah 2x batas minimum (atau lebih).
+                                    $barPct = (float) $supply->min_stock > 0
+                                        ? min(100, round(((float) $supply->current_stock / ((float) $supply->min_stock * 2)) * 100))
+                                        : 100;
+                                    $barColor = match ($supply->stock_status) {
+                                        'critical' => 'bg-rose-500',
+                                        'low' => 'bg-amber-500',
+                                        default => 'bg-emerald-500',
+                                    };
+                                @endphp
+                                <div class="mt-1.5 ml-auto h-1.5 w-28 rounded-full bg-[#EAE1D9] overflow-hidden"
+                                     title="Stok {{ $barPct }}% dari target aman (2x batas minimum)">
+                                    <div class="stock-bar h-full rounded-full {{ $barColor }}" style="--bar-w: {{ $barPct }}%"></div>
+                                </div>
                             </td>
                             <td class="px-6 py-3.5 text-right text-slate-600">
                                 @if (! is_null($supply->estimated_cycles))
@@ -76,7 +91,7 @@
                             </td>
                             <td class="px-6 py-3.5 text-center">
                                 @if ($supply->stock_status === 'critical')
-                                    <span class="inline-flex rounded-full bg-rose-100 text-rose-800 px-2.5 py-0.5 text-xs font-semibold">Kritis</span>
+                                    <span class="badge-pulse inline-flex rounded-full bg-rose-100 text-rose-800 px-2.5 py-0.5 text-xs font-semibold">Kritis</span>
                                 @elseif ($supply->stock_status === 'low')
                                     <span class="inline-flex rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 text-xs font-semibold">Menipis</span>
                                 @else

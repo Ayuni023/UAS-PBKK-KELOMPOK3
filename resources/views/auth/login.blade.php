@@ -10,7 +10,7 @@
       style="background: radial-gradient(circle at 18% 20%, #9D6E48 0%, #613F27 42%, #3B2314 100%);">
 
     {{-- Motif Lengkung & Cahaya Halus (Terinspirasi Referensi UI) --}}
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div id="login-parallax" class="pointer-events-none fixed inset-0 overflow-hidden">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] rounded-full border border-white/12"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border border-white/8"></div>
         <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-[#B9B8C0]/15 blur-3xl"></div>
@@ -46,7 +46,7 @@
 
                 {{-- 3 Kapsul Ikon Bulat (Adaptasi Referensi UI) --}}
                 <div class="mt-8 space-y-3 max-w-sm">
-                    <div class="flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
+                    <div class="login-pill flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
                         <span class="w-10 h-10 rounded-full bg-white text-[#613F27] flex items-center justify-center shrink-0 shadow-sm">
                             <i class="ri-shield-check-line text-lg"></i>
                         </span>
@@ -56,7 +56,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
+                    <div class="login-pill flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
                         <span class="w-10 h-10 rounded-full bg-[#9D6E48] text-white border border-white/25 flex items-center justify-center shrink-0">
                             <i class="ri-sparkling-2-line text-lg"></i>
                         </span>
@@ -66,7 +66,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
+                    <div class="login-pill flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
                         <span class="w-10 h-10 rounded-full bg-[#AE9E98]/40 text-white border border-white/25 flex items-center justify-center shrink-0">
                             <i class="ri-whatsapp-line text-lg"></i>
                         </span>
@@ -105,7 +105,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}" class="space-y-4">
+            <form method="POST" action="{{ route('login') }}" class="space-y-4 {{ $errors->any() ? 'login-shake' : '' }}">
                 @csrf
 
                 <div>
@@ -130,6 +130,9 @@
                             <i id="pwd-eye" class="ri-eye-line text-base"></i>
                         </button>
                     </div>
+                    <p id="caps-warning" class="hidden mt-1.5 pl-1 text-[11px] font-medium text-amber-700 items-center gap-1" role="status">
+                        <i class="ri-error-warning-line"></i> Caps Lock sedang aktif
+                    </p>
                 </div>
 
                 <button type="submit"
@@ -139,15 +142,46 @@
                 </button>
             </form>
 
-            {{-- Info Akun Demo Ringkas --}}
-            <div class="mt-7 p-4 rounded-2xl bg-[#F2EBE4] border border-[#E3D7CC] text-xs text-[#613F27] space-y-1">
-                <p class="font-semibold flex items-center gap-1.5 text-[#4A2F1C]">
-                    <i class="ri-information-line text-[#9D6E48]"></i> Akun Demo Pengujian
-                </p>
-                <p>Pemilik: <span class="font-mono">owner@andilyat.test</span></p>
-                <p>Penjaga: <span class="font-mono">operator@andilyat.test</span></p>
-                <p>Sandi: <span class="font-mono">password123</span></p>
-            </div>
+            {{-- Info Akun Demo (klik untuk mengisi otomatis; disembunyikan di production) --}}
+            @unless (app()->isProduction())
+                <div id="demo-accounts" class="mt-7 p-4 rounded-2xl bg-[#F2EBE4] border border-[#E3D7CC] text-xs text-[#613F27]">
+                    <p class="font-semibold flex items-center gap-1.5 text-[#4A2F1C]">
+                        <i class="ri-information-line text-[#9D6E48]"></i> Akun Demo Pengujian
+                        <span class="ml-auto text-[10px] font-normal text-[#84634D]">Klik untuk isi otomatis</span>
+                    </p>
+
+                    <div class="mt-2.5 space-y-1.5">
+                        <button type="button" data-demo-email="owner@andilyat.test" data-demo-password="password123"
+                                class="group w-full flex items-center gap-3 px-3 py-2 rounded-xl bg-white/60 border border-[#E3D7CC] text-left hover:bg-white hover:border-[#9D6E48] transition cursor-pointer">
+                            <span class="w-7 h-7 rounded-full bg-[#613F27] text-white flex items-center justify-center shrink-0">
+                                <i class="ri-vip-crown-2-line text-sm"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-[11px] font-semibold text-[#4A2F1C] leading-tight">Pemilik</span>
+                                <span class="block font-mono text-[12.5px] text-[#613F27] truncate">owner@andilyat.test</span>
+                            </span>
+                            <i class="ri-corner-down-right-line ml-auto text-[#9D6E48] opacity-0 group-hover:opacity-100 transition"></i>
+                        </button>
+
+                        <button type="button" data-demo-email="operator@andilyat.test" data-demo-password="password123"
+                                class="group w-full flex items-center gap-3 px-3 py-2 rounded-xl bg-white/60 border border-[#E3D7CC] text-left hover:bg-white hover:border-[#9D6E48] transition cursor-pointer">
+                            <span class="w-7 h-7 rounded-full bg-[#9D6E48] text-white flex items-center justify-center shrink-0">
+                                <i class="ri-user-3-line text-sm"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-[11px] font-semibold text-[#4A2F1C] leading-tight">Penjaga Shift</span>
+                                <span class="block font-mono text-[12.5px] text-[#613F27] truncate">operator@andilyat.test</span>
+                            </span>
+                            <i class="ri-corner-down-right-line ml-auto text-[#9D6E48] opacity-0 group-hover:opacity-100 transition"></i>
+                        </button>
+                    </div>
+
+                    <p class="mt-2.5 flex items-center gap-1.5">
+                        Sandi (kedua akun):
+                        <span class="font-mono text-[12.5px] bg-white/70 border border-[#E3D7CC] rounded-md px-1.5 py-0.5">password123</span>
+                    </p>
+                </div>
+            @endunless
         </div>
     </div>
 
@@ -163,6 +197,55 @@
                 eye.className = 'ri-eye-line text-base';
             }
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const caps = document.getElementById('caps-warning');
+
+            // 1) Klik akun demo -> isi email & sandi otomatis
+            document.querySelectorAll('[data-demo-email]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    email.value = btn.dataset.demoEmail;
+                    password.value = btn.dataset.demoPassword;
+                    [email, password].forEach((el) => {
+                        el.classList.remove('field-invalid');
+                        el.classList.remove('fill-flash');
+                        void el.offsetWidth; // restart animasi
+                        el.classList.add('fill-flash');
+                    });
+                    email.classList.add('field-valid');
+                });
+            });
+
+            // 2) Peringatan Caps Lock
+            const checkCaps = (e) => {
+                if (!e.getModifierState) return;
+                caps.classList.toggle('hidden', !e.getModifierState('CapsLock'));
+                caps.classList.toggle('flex', e.getModifierState('CapsLock'));
+            };
+            password.addEventListener('keydown', checkCaps);
+            password.addEventListener('keyup', checkCaps);
+            password.addEventListener('blur', () => { caps.classList.add('hidden'); caps.classList.remove('flex'); });
+
+            // 3) Validasi email langsung (hanya umpan balik visual; validasi asli tetap di server)
+            email.addEventListener('blur', () => {
+                email.classList.remove('field-valid', 'field-invalid');
+                if (email.value.trim() === '') return;
+                email.classList.add(email.checkValidity() ? 'field-valid' : 'field-invalid');
+            });
+            email.addEventListener('input', () => email.classList.remove('field-invalid'));
+
+            // 4) Parallax halus pada lingkaran latar (dimatikan jika reduce motion)
+            const layer = document.getElementById('login-parallax');
+            if (layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                window.addEventListener('mousemove', (e) => {
+                    const x = (e.clientX / window.innerWidth - 0.5) * 16;
+                    const y = (e.clientY / window.innerHeight - 0.5) * 16;
+                    layer.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            }
+        });
     </script>
 </body>
 </html>

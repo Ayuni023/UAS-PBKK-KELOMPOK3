@@ -397,7 +397,99 @@ body {
     .login-shake { animation: anim-shake 520ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 
     .login-pill { animation: anim-slide-left 520ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
-    .login-pill:nth-child(1) { animation-delay: 350ms; }
-    .login-pill:nth-child(2) { animation-delay: 450ms; }
-    .login-pill:nth-child(3) { animation-delay: 550ms; }
+    .login-item:nth-child(1) > .login-pill { animation-delay: 350ms; }
+    .login-item:nth-child(2) > .login-pill { animation-delay: 450ms; }
+    .login-item:nth-child(3) > .login-pill { animation-delay: 550ms; }
+}
+
+/* Akordeon fitur di halaman login */
+.feature-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 350ms ease, visibility 0s linear 350ms;
+}
+.feature-panel.open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 350ms ease, visibility 0s;
+}
+.feature-panel-inner { overflow: hidden; min-height: 0; }
+.login-item .chev { transition: transform 300ms ease; }
+.login-item.is-open .chev { transform: rotate(180deg); }
+.login-pill:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.75); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .feature-panel, .feature-panel.open, .login-item .chev { transition: none; }
+}
+
+/* ==========================================================
+   MESIN CUCI KOIN (halaman login)
+   ========================================================== */
+@keyframes anim-coin-bob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes anim-coin-fly {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    55%  { transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55 - 26px)) scale(0.85) rotate(200deg); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(420deg); opacity: 0; }
+}
+@keyframes anim-coin-pop   { from { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } to { transform: scale(1); } }
+@keyframes anim-drum-spin  { to { transform: rotate(360deg); } }
+@keyframes anim-bubble-up  { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes anim-machine-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-0.7px); } 75% { transform: translateX(0.7px); } }
+
+.coin {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    perspective: 300px;
+    cursor: pointer;
+    border-radius: 9999px;
+}
+.coin:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 3px; }
+.coin-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.coin:hover .coin-inner { transform: rotateY(180deg); }
+.coin-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: radial-gradient(circle at 30% 28%, #fff4c2 0%, #efc04f 42%, #b9831f 100%);
+    box-shadow:
+        inset 0 0 0 2.5px rgba(255, 255, 255, 0.4),
+        inset 0 0 0 4.5px rgba(122, 78, 18, 0.45),
+        0 5px 12px rgba(0, 0, 0, 0.32);
+    color: #7a4e12;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+.coin-back { transform: rotateY(180deg); font-size: 1rem; }
+.coin-hidden { visibility: hidden; pointer-events: none; }
+
+.cm-drum, .cm-bubble { transform-box: fill-box; transform-origin: center; }
+.cm-water, .cm-bubble { opacity: 0; transition: opacity 400ms ease; }
+.cm-running .cm-water { opacity: 1; }
+.cm-running .cm-bubble { opacity: 0.9; }
+.cm-running .cm-slot { fill: #f3d9bc; }
+.cm-slot { transition: fill 300ms ease; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .coin:not(.coin-hidden):not(.flying) { animation: anim-coin-bob 2.4s ease-in-out infinite; }
+    .coin.flying { animation: anim-coin-fly 700ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; pointer-events: none; }
+    .coin.coin-return { animation: anim-coin-pop 500ms ease-out; }
+    .cm-running .cm-drum { animation: anim-drum-spin 1.3s linear infinite; }
+    .cm-running .cm-b1 { animation: anim-bubble-up 1.4s ease-in infinite; }
+    .cm-running .cm-b2 { animation: anim-bubble-up 1.1s ease-in 0.3s infinite; }
+    .cm-running .cm-b3 { animation: anim-bubble-up 1.6s ease-in 0.6s infinite; }
+    .cm-machine.cm-running { animation: anim-machine-shake 0.28s linear infinite; }
 }

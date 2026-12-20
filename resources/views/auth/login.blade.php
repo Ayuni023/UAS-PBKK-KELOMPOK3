@@ -44,37 +44,159 @@
                     Kelola persediaan bahan operasional layanan <span class="text-white font-medium">Self-Service</span> &amp; <span class="text-white font-medium">Drop-Off</span> dengan analisis <span class="italic">Days-of-Supply</span> otomatis.
                 </p>
 
-                {{-- 3 Kapsul Ikon Bulat (Adaptasi Referensi UI) --}}
-                <div class="mt-8 space-y-3 max-w-sm">
-                    <div class="login-pill flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
-                        <span class="w-10 h-10 rounded-full bg-white text-[#613F27] flex items-center justify-center shrink-0 shadow-sm">
-                            <i class="ri-shield-check-line text-lg"></i>
-                        </span>
-                        <div>
-                            <p class="text-xs font-semibold text-white">Validasi Anti-Minus</p>
-                            <p class="text-[11px] text-[#DED2C9]">Transaksi atomik &amp; jejak saldo permanen</p>
+                {{-- 3 Kapsul Fitur (klik untuk mencoba simulasi langsung) --}}
+                <div id="feature-accordion" class="mt-8 space-y-3 max-w-sm">
+
+                    {{-- 1) Validasi Anti-Minus --}}
+                    <div class="login-item" data-feature>
+                        <div class="login-pill flex items-center gap-3.5 p-2 pr-4 rounded-full bg-white/12 border border-white/20 backdrop-blur-md cursor-pointer"
+                             role="button" tabindex="0" aria-expanded="false" aria-controls="panel-anti" data-toggle>
+                            <span class="w-10 h-10 rounded-full bg-white text-[#613F27] flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="ri-shield-check-line text-lg"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-white">Validasi Anti-Minus</p>
+                                <p class="text-[11px] text-[#DED2C9]">Transaksi atomik &amp; jejak saldo permanen</p>
+                            </div>
+                            <i class="chev ri-arrow-down-s-line ml-auto text-lg text-white/70"></i>
+                        </div>
+                        <div id="panel-anti" class="feature-panel">
+                            <div class="feature-panel-inner">
+                                <div class="mt-2 p-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md text-white text-xs space-y-3">
+                                    <p class="text-[11px] text-[#E7DDD6]">Coba catat pemakaian <span class="font-semibold text-white">Gas LPG 12kg</span>. Stok saat ini <span class="font-semibold text-white">5,00 tabung</span>.</p>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <label for="am-qty" class="font-medium">Stok keluar</label>
+                                            <span id="am-qty-label" class="font-mono">3,00 tabung</span>
+                                        </div>
+                                        <input id="am-qty" type="range" min="0" max="8" step="0.5" value="3" class="w-full accent-[#F3D9BC]">
+                                    </div>
+                                    <div class="h-2 rounded-full bg-white/15 overflow-hidden">
+                                        <div id="am-bar" class="h-full rounded-full bg-emerald-400 transition-all duration-300" style="width: 40%"></div>
+                                    </div>
+                                    <p id="am-result" class="flex items-start gap-1.5 px-3 py-2 rounded-xl bg-emerald-100 text-emerald-900 font-medium" aria-live="polite"></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="login-pill flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
-                        <span class="w-10 h-10 rounded-full bg-[#9D6E48] text-white border border-white/25 flex items-center justify-center shrink-0">
-                            <i class="ri-sparkling-2-line text-lg"></i>
-                        </span>
-                        <div>
-                            <p class="text-xs font-semibold text-white">Asisten Restock Dinamis</p>
-                            <p class="text-[11px] text-[#DED2C9]">Deteksi kritis berbasis lead time pemasok</p>
+                    {{-- 2) Asisten Restock Dinamis --}}
+                    <div class="login-item" data-feature>
+                        <div class="login-pill flex items-center gap-3.5 p-2 pr-4 rounded-full bg-white/12 border border-white/20 backdrop-blur-md cursor-pointer"
+                             role="button" tabindex="0" aria-expanded="false" aria-controls="panel-restock" data-toggle>
+                            <span class="w-10 h-10 rounded-full bg-[#9D6E48] text-white border border-white/25 flex items-center justify-center shrink-0">
+                                <i class="ri-sparkling-2-line text-lg"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-white">Asisten Restock Dinamis</p>
+                                <p class="text-[11px] text-[#DED2C9]">Deteksi kritis berbasis lead time pemasok</p>
+                            </div>
+                            <i class="chev ri-arrow-down-s-line ml-auto text-lg text-white/70"></i>
+                        </div>
+                        <div id="panel-restock" class="feature-panel">
+                            <div class="feature-panel-inner">
+                                <div class="mt-2 p-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md text-white text-xs space-y-3">
+                                    <p class="text-[11px] text-[#E7DDD6]">Simulasi dengan aturan yang sama seperti Asisten Restock. Contoh: <span class="font-semibold text-white">Gas LPG 12kg</span>, stok minimum 2, lead time pemasok 2 hari.</p>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <label for="sim-stock" class="font-medium">Stok saat ini</label>
+                                            <span id="sim-stock-label" class="font-mono"></span>
+                                        </div>
+                                        <input id="sim-stock" type="range" min="0" max="20" step="0.5" value="6" class="w-full accent-[#F3D9BC]">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <label for="sim-usage" class="font-medium">Pemakaian rata-rata per hari</label>
+                                            <span id="sim-usage-label" class="font-mono"></span>
+                                        </div>
+                                        <input id="sim-usage" type="range" min="0.5" max="4" step="0.5" value="1.5" class="w-full accent-[#F3D9BC]">
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div class="rounded-xl bg-white/10 border border-white/15 py-2">
+                                            <p class="text-[10px] text-[#DED2C9]">Sisa hari</p>
+                                            <p id="sim-dos" class="text-base font-bold"></p>
+                                        </div>
+                                        <div class="rounded-xl bg-white/10 border border-white/15 py-2">
+                                            <p class="text-[10px] text-[#DED2C9]">Status</p>
+                                            <p class="mt-0.5"><span id="sim-status" class="inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold"></span></p>
+                                        </div>
+                                        <div class="rounded-xl bg-white/10 border border-white/15 py-2">
+                                            <p class="text-[10px] text-[#DED2C9]">Saran beli</p>
+                                            <p id="sim-rec" class="text-base font-bold"></p>
+                                        </div>
+                                    </div>
+                                    <p id="sim-reason" class="text-[11px] text-[#E7DDD6]" aria-live="polite"></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="login-pill flex items-center gap-3.5 p-2 pr-5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md">
-                        <span class="w-10 h-10 rounded-full bg-[#AE9E98]/40 text-white border border-white/25 flex items-center justify-center shrink-0">
-                            <i class="ri-whatsapp-line text-lg"></i>
-                        </span>
-                        <div>
-                            <p class="text-xs font-semibold text-white">Draf Pesanan 1-Klik</p>
-                            <p class="text-[11px] text-[#DED2C9]">Otomatis dikelompokkan per pemasok</p>
+                    {{-- 3) Draf Pesanan 1-Klik --}}
+                    <div class="login-item" data-feature>
+                        <div class="login-pill flex items-center gap-3.5 p-2 pr-4 rounded-full bg-white/12 border border-white/20 backdrop-blur-md cursor-pointer"
+                             role="button" tabindex="0" aria-expanded="false" aria-controls="panel-draft" data-toggle>
+                            <span class="w-10 h-10 rounded-full bg-[#AE9E98]/40 text-white border border-white/25 flex items-center justify-center shrink-0">
+                                <i class="ri-whatsapp-line text-lg"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-white">Draf Pesanan 1-Klik</p>
+                                <p class="text-[11px] text-[#DED2C9]">Otomatis dikelompokkan per pemasok</p>
+                            </div>
+                            <i class="chev ri-arrow-down-s-line ml-auto text-lg text-white/70"></i>
+                        </div>
+                        <div id="panel-draft" class="feature-panel">
+                            <div class="feature-panel-inner">
+                                <div class="mt-2 p-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md text-white text-xs space-y-3">
+                                    <p class="text-[11px] text-[#E7DDD6]">Draf ini mengikuti angka di simulasi Asisten Restock. Ubah slider di atas dan lihat isinya berubah.</p>
+                                    <pre id="draft-text" class="whitespace-pre-wrap font-sans text-[11.5px] leading-relaxed p-3 rounded-xl bg-[#FAF7F4] text-[#3E2616] border border-white/30"></pre>
+                                    <button type="button" id="draft-copy"
+                                            class="w-full py-2 rounded-full bg-white/90 hover:bg-white text-[#613F27] text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5">
+                                        <i class="ri-file-copy-line"></i> <span>Salin draf</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                </div>
+
+                {{-- Mesin Cuci Koin: klik koin untuk menyalakan mesin (interaktif, murni dekorasi) --}}
+                <div id="coin-machine" class="mt-5 max-w-sm flex items-center gap-3 p-3 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md">
+                    <svg id="cm-machine" class="cm-machine w-14 h-14 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+                        <rect x="6" y="4" width="52" height="56" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+                        <line x1="6" y1="19" x2="58" y2="19" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <circle cx="16" cy="11.5" r="2.2" fill="rgba(255,255,255,0.65)"/>
+                        <circle cx="23" cy="11.5" r="2.2" fill="rgba(255,255,255,0.4)"/>
+                        <rect class="cm-slot" x="38" y="9.5" width="12" height="4" rx="2" fill="rgba(40,22,10,0.75)"/>
+                        <circle cx="32" cy="40" r="15" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                        <clipPath id="cm-clip"><circle cx="32" cy="40" r="11.5"/></clipPath>
+                        <g clip-path="url(#cm-clip)">
+                            <rect x="20" y="40" width="24" height="14" fill="rgba(160,205,255,0.5)" class="cm-water"/>
+                            <g class="cm-drum">
+                                <circle cx="27" cy="37" r="3.4" fill="#F3D9BC"/>
+                                <circle cx="37" cy="43" r="3.4" fill="#9D6E48"/>
+                                <rect x="30" y="31" width="5" height="4" rx="1.2" fill="#FFFFFF"/>
+                            </g>
+                            <circle class="cm-bubble cm-b1" cx="26" cy="46" r="1.6" fill="rgba(255,255,255,0.85)"/>
+                            <circle class="cm-bubble cm-b2" cx="33" cy="47" r="1.2" fill="rgba(255,255,255,0.85)"/>
+                            <circle class="cm-bubble cm-b3" cx="38" cy="46" r="1.8" fill="rgba(255,255,255,0.85)"/>
+                        </g>
+                    </svg>
+
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-semibold text-white">Mesin Cuci Koin</p>
+                        <p id="cm-status" class="text-[11px] text-[#DED2C9]" aria-live="polite">Siap. Klik koin untuk menyalakan mesin.</p>
+                        <div class="mt-1.5 h-1 rounded-full bg-white/15 overflow-hidden">
+                            <div id="cm-bar" class="h-full rounded-full bg-[#F3D9BC]" style="width: 0%"></div>
+                        </div>
+                        <p class="mt-1 text-[10px] text-[#D5C6BC]">Siklus dijalankan: <span id="cm-count" class="font-semibold text-white">0</span></p>
+                    </div>
+
+                    <button type="button" id="cm-coin" class="coin" aria-label="Masukkan koin ke mesin cuci">
+                        <span class="coin-inner">
+                            <span class="coin-face coin-front">A</span>
+                            <span class="coin-face coin-back"><i class="ri-star-fill"></i></span>
+                        </span>
+                    </button>
                 </div>
             </div>
 
@@ -134,6 +256,12 @@
                         <i class="ri-error-warning-line"></i> Caps Lock sedang aktif
                     </p>
                 </div>
+
+                <label class="flex items-center gap-2 text-xs text-[#613F27] cursor-pointer select-none">
+                    <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}
+                           class="w-4 h-4 rounded border-[#D9CEC7] accent-[#613F27]">
+                    Ingat saya di perangkat ini
+                </label>
 
                 <button type="submit"
                         class="w-full mt-2 py-3 px-6 rounded-full bg-[#613F27] hover:bg-[#9D6E48] text-white text-sm font-semibold shadow-lg shadow-[#613F27]/25 flex items-center justify-center gap-2 transition cursor-pointer">
@@ -232,9 +360,178 @@
             email.addEventListener('blur', () => {
                 email.classList.remove('field-valid', 'field-invalid');
                 if (email.value.trim() === '') return;
-                email.classList.add(email.checkValidity() ? 'field-valid' : 'field-invalid');
+                const looksValid = email.checkValidity() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+                email.classList.add(looksValid ? 'field-valid' : 'field-invalid');
             });
             email.addEventListener('input', () => email.classList.remove('field-invalid'));
+
+            // 5) Akordeon fitur + simulasi interaktif
+            const fmt = (n) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const items = document.querySelectorAll('#feature-accordion .login-item');
+
+            const setOpen = (item, open) => {
+                const head = item.querySelector('[data-toggle]');
+                item.classList.toggle('is-open', open);
+                item.querySelector('.feature-panel').classList.toggle('open', open);
+                head.setAttribute('aria-expanded', open ? 'true' : 'false');
+            };
+            items.forEach((item) => {
+                const head = item.querySelector('[data-toggle]');
+                const toggle = () => {
+                    const willOpen = !item.classList.contains('is-open');
+                    items.forEach((other) => setOpen(other, false));
+                    setOpen(item, willOpen);
+                };
+                head.addEventListener('click', toggle);
+                head.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+                });
+            });
+
+            // 5a) Anti-Minus: stok awal 5, tolak jika pemakaian melebihi stok
+            const amQty = document.getElementById('am-qty');
+            const renderAnti = () => {
+                const STOCK = 5;
+                const qty = parseFloat(amQty.value);
+                document.getElementById('am-qty-label').textContent = fmt(qty) + ' tabung';
+                const ok = qty <= STOCK;
+                const bar = document.getElementById('am-bar');
+                const res = document.getElementById('am-result');
+                bar.style.width = Math.min(100, (qty / STOCK) * 100) + '%';
+                bar.className = 'h-full rounded-full transition-all duration-300 ' + (ok ? 'bg-emerald-400' : 'bg-rose-400');
+                res.className = 'flex items-start gap-1.5 px-3 py-2 rounded-xl font-medium ' + (ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900');
+                res.innerHTML = ok
+                    ? '<i class="ri-checkbox-circle-fill mt-0.5"></i><span>Diterima. Saldo ' + fmt(STOCK) + ' &rarr; ' + fmt(STOCK - qty) + ' tabung.</span>'
+                    : '<i class="ri-close-circle-fill mt-0.5"></i><span>Ditolak: melebihi stok. Tersedia hanya ' + fmt(STOCK) + ' tabung.</span>';
+            };
+            amQty.addEventListener('input', renderAnti);
+            renderAnti();
+
+            // 5b) Simulasi Asisten Restock (aturan sama dengan RestockAnalyticsService)
+            const MIN = 2, LEAD = 2, COVER = 7;
+            const simStock = document.getElementById('sim-stock');
+            const simUsage = document.getElementById('sim-usage');
+            const draftEl = document.getElementById('draft-text');
+            const statusStyle = {
+                critical: ['Kritis', 'bg-rose-100 text-rose-800'],
+                low: ['Menipis', 'bg-amber-100 text-amber-800'],
+                safe: ['Aman', 'bg-emerald-100 text-emerald-800'],
+            };
+            const renderSim = () => {
+                const stock = parseFloat(simStock.value);
+                const usage = parseFloat(simUsage.value);
+                const dos = Math.round((stock / usage) * 10) / 10;
+
+                const belowMin = stock <= MIN, belowLead = dos <= LEAD;
+                const nearMin = stock <= MIN * 1.5, nearLead = dos <= LEAD + 2;
+                let status, reason;
+                if (belowMin || belowLead) {
+                    status = 'critical';
+                    reason = belowMin && belowLead ? 'Stok <= minimum & sisa hari <= lead time'
+                        : belowLead ? 'Estimasi habis <= lead time pemasok' : 'Stok <= batas minimum';
+                } else if (nearMin || nearLead) {
+                    status = 'low';
+                    reason = nearLead ? 'Estimasi habis mendekati lead time' : 'Stok mendekati batas minimum';
+                } else {
+                    status = 'safe';
+                    reason = 'Stok aman untuk operasional';
+                }
+                const qty = status === 'safe' ? 0
+                    : Math.max(1, Math.ceil(Math.max(MIN * 1.5, usage * (LEAD + COVER)) - stock));
+
+                document.getElementById('sim-stock-label').textContent = fmt(stock) + ' tabung';
+                document.getElementById('sim-usage-label').textContent = fmt(usage) + ' /hari';
+                document.getElementById('sim-dos').textContent = dos.toLocaleString('id-ID') + ' hr';
+                document.getElementById('sim-rec').textContent = qty > 0 ? qty + ' tbg' : '-';
+                document.getElementById('sim-reason').textContent = reason + '.';
+                const badge = document.getElementById('sim-status');
+                badge.textContent = statusStyle[status][0];
+                badge.className = 'inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ' + statusStyle[status][1];
+
+                draftEl.textContent = qty > 0
+                    ? 'Halo Pangkalan Gas Jaya,\n'
+                      + 'Kami dari UMKM Andilyat Coin Laundry ingin memesan bahan operasional berikut:\n'
+                      + '1. Gas LPG 12kg (INV-001): ' + qty + ' tabung (sisa stok: ' + fmt(stock) + ' tabung)\n'
+                      + 'Mohon konfirmasi ketersediaan dan estimasi jadwal pengirimannya. Terima kasih.'
+                    : 'Stok masih aman, belum ada draf pesanan.\nGeser slider stok ke kiri atau pemakaian ke kanan untuk melihat draf muncul.';
+            };
+            simStock.addEventListener('input', renderSim);
+            simUsage.addEventListener('input', renderSim);
+            renderSim();
+
+            // 5c) Salin draf
+            const copyBtn = document.getElementById('draft-copy');
+            copyBtn.addEventListener('click', async () => {
+                const label = copyBtn.querySelector('span');
+                const done = () => { label.textContent = 'Tersalin!'; setTimeout(() => (label.textContent = 'Salin draf'), 1800); };
+                try {
+                    await navigator.clipboard.writeText(draftEl.textContent);
+                    done();
+                } catch (err) {
+                    const r = document.createRange(); r.selectNodeContents(draftEl);
+                    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+                    label.textContent = 'Teks terpilih, tekan Ctrl+C';
+                    setTimeout(() => (label.textContent = 'Salin draf'), 2500);
+                }
+            });
+
+            // 6) Mesin Cuci Koin
+            const coin = document.getElementById('cm-coin');
+            const machine = document.getElementById('cm-machine');
+            if (coin && machine) {
+                const status = document.getElementById('cm-status');
+                const bar = document.getElementById('cm-bar');
+                const count = document.getElementById('cm-count');
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const phases = ['Mengisi air...', 'Mencuci...', 'Membilas...', 'Memeras...'];
+                const PHASE_MS = 1100;
+                let running = false;
+                let cycles = 0;
+
+                coin.addEventListener('click', () => {
+                    if (running) return;
+                    running = true;
+
+                    // Koin terbang menuju slot mesin
+                    const slot = machine.querySelector('.cm-slot').getBoundingClientRect();
+                    const c = coin.getBoundingClientRect();
+                    coin.style.setProperty('--dx', (slot.left + slot.width / 2 - (c.left + c.width / 2)) + 'px');
+                    coin.style.setProperty('--dy', (slot.top + slot.height / 2 - (c.top + c.height / 2)) + 'px');
+
+                    const startMachine = () => {
+                        coin.classList.remove('flying');
+                        coin.classList.add('coin-hidden');
+                        machine.classList.add('cm-running');
+                        bar.style.transition = 'width ' + (phases.length * PHASE_MS) + 'ms linear';
+                        bar.style.width = '100%';
+
+                        phases.forEach((text, i) => setTimeout(() => { status.textContent = text; }, i * PHASE_MS));
+                        setTimeout(() => {
+                            machine.classList.remove('cm-running');
+                            cycles += 1;
+                            count.textContent = cycles;
+                            status.textContent = 'Selesai! Cucian bersih.';
+                        }, phases.length * PHASE_MS);
+                        setTimeout(() => {
+                            bar.style.transition = 'none';
+                            bar.style.width = '0%';
+                            status.textContent = 'Siap. Klik koin untuk menyalakan mesin.';
+                            coin.classList.remove('coin-hidden');
+                            coin.classList.add('coin-return');
+                            setTimeout(() => coin.classList.remove('coin-return'), 600);
+                            running = false;
+                        }, phases.length * PHASE_MS + 1800);
+                    };
+
+                    if (reduce) {
+                        startMachine();
+                    } else {
+                        coin.classList.add('flying');
+                        setTimeout(startMachine, 700);
+                    }
+                    status.textContent = 'Koin diterima...';
+                });
+            }
 
             // 4) Parallax halus pada lingkaran latar (dimatikan jika reduce motion)
             const layer = document.getElementById('login-parallax');

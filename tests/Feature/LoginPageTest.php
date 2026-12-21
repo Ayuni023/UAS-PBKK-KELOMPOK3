@@ -77,4 +77,13 @@ class LoginPageTest extends TestCase
             ->assertSee('id="cm-coin"', false)
             ->assertSee('Mesin Cuci Koin');
     }
+
+    public function test_login_page_has_clock_and_floating_background(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('id="login-clock-text"', false)
+            ->assertSee('float-item', false)
+            ->assertDontSee('login-parallax', false);
+    }
 }

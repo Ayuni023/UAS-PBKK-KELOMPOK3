@@ -10,11 +10,29 @@
       style="background: radial-gradient(circle at 18% 20%, #9D6E48 0%, #613F27 42%, #3B2314 100%);">
 
     {{-- Motif Lengkung & Cahaya Halus (Terinspirasi Referensi UI) --}}
-    <div id="login-parallax" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div id="login-bg" class="pointer-events-none fixed inset-0 overflow-hidden">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] rounded-full border border-white/12"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border border-white/8"></div>
         <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-[#B9B8C0]/15 blur-3xl"></div>
         <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#AE9E98]/20 blur-3xl"></div>
+        {{-- Gelembung sabun & koin melayang (klik untuk memecahkan) --}}
+        <div class="float-item" style="--x:3%;--s:38px;--d:29s;--delay:-17s"><div class="float-sway" style="--sway:28px;--sd:8s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:8%;--s:46px;--d:29s;--delay:-18s"><div class="float-sway" style="--sway:20px;--sd:6s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:13%;--s:64px;--d:24s;--delay:-15s"><div class="float-sway" style="--sway:34px;--sd:9s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:19%;--s:64px;--d:18s;--delay:-3s"><div class="float-sway" style="--sway:28px;--sd:7s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:27%;--s:24px;--d:17s;--delay:-17s"><div class="float-sway" style="--sway:36px;--sd:5s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:36%;--s:46px;--d:22s;--delay:-14s"><div class="float-sway" style="--sway:34px;--sd:9s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:48%;--s:58px;--d:18s;--delay:0s"><div class="float-sway" style="--sway:30px;--sd:5s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:57%;--s:18px;--d:16s;--delay:-6s"><div class="float-sway" style="--sway:21px;--sd:9s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:66%;--s:18px;--d:28s;--delay:-14s"><div class="float-sway" style="--sway:24px;--sd:8s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:74%;--s:46px;--d:29s;--delay:-6s"><div class="float-sway" style="--sway:30px;--sd:6s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:81%;--s:58px;--d:20s;--delay:-15s"><div class="float-sway" style="--sway:14px;--sd:5s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:87%;--s:38px;--d:26s;--delay:-8s"><div class="float-sway" style="--sway:27px;--sd:9s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:92%;--s:64px;--d:17s;--delay:-8s"><div class="float-sway" style="--sway:24px;--sd:6s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:96%;--s:46px;--d:20s;--delay:0s"><div class="float-sway" style="--sway:16px;--sd:9s"><div class="float-body float-bubble"></div></div></div>
+        <div class="float-item" style="--x:11%;--s:30px;--d:26s;--delay:-24s"><div class="float-sway" style="--sway:13px;--sd:9s"><div class="float-body float-coin"><span>A</span></div></div></div>
+        <div class="float-item" style="--x:52%;--s:26px;--d:32s;--delay:-6s"><div class="float-sway" style="--sway:25px;--sd:8s"><div class="float-body float-coin"><span>A</span></div></div></div>
+        <div class="float-item" style="--x:90%;--s:34px;--d:22s;--delay:-12s"><div class="float-sway" style="--sway:13px;--sd:6s"><div class="float-body float-coin"><span>A</span></div></div></div>
     </div>
 
     {{-- Bingkai Utama Bergaya Editorial --}}
@@ -200,9 +218,14 @@
                 </div>
             </div>
 
-            <div class="flex items-center justify-between text-xs text-[#D5C6BC] pt-4 border-t border-white/15">
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#D5C6BC] pt-4 border-t border-white/15">
                 <span>UMKM Andilyat Coin Laundry</span>
-                <span class="tracking-widest">01 / INVENTARIS</span>
+                <span class="flex items-center gap-3">
+                    <span id="login-clock" class="inline-flex items-center gap-1 tabular-nums" title="Waktu perangkat">
+                        <i class="ri-time-line"></i><span id="login-clock-text">--:--:--</span>
+                    </span>
+                    <span class="tracking-widest">01 / INVENTARIS</span>
+                </span>
             </div>
         </div>
 
@@ -533,15 +556,31 @@
                 });
             }
 
-            // 4) Parallax halus pada lingkaran latar (dimatikan jika reduce motion)
-            const layer = document.getElementById('login-parallax');
-            if (layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                window.addEventListener('mousemove', (e) => {
-                    const x = (e.clientX / window.innerWidth - 0.5) * 16;
-                    const y = (e.clientY / window.innerHeight - 0.5) * 16;
-                    layer.style.transform = `translate(${x}px, ${y}px)`;
-                });
+            // 4) Jam digital di footer (waktu perangkat)
+            const clockText = document.getElementById('login-clock-text');
+            if (clockText) {
+                const pad = (n) => String(n).padStart(2, '0');
+                const tickClock = () => {
+                    const t = new Date();
+                    clockText.textContent = pad(t.getHours()) + ':' + pad(t.getMinutes()) + ':' + pad(t.getSeconds());
+                };
+                tickClock();
+                setInterval(tickClock, 1000);
             }
+
+            // 4b) Gelembung & koin melayang: klik untuk memecahkan, muncul lagi beberapa detik kemudian
+            document.querySelectorAll('.float-item').forEach((item) => {
+                item.addEventListener('click', () => {
+                    const body = item.querySelector('.float-body');
+                    if (body.classList.contains('is-popping') || body.classList.contains('is-gone')) return;
+                    body.classList.add('is-popping');
+                    setTimeout(() => {
+                        body.classList.remove('is-popping');
+                        body.classList.add('is-gone');
+                        setTimeout(() => body.classList.remove('is-gone'), 2500);
+                    }, 300);
+                });
+            });
         });
     </script>
 </body>

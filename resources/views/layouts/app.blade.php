@@ -7,6 +7,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="theme-espresso antialiased min-h-screen text-[#2C1D13]">
+<script>
+    // Pulihkan pilihan sidebar sebelum halaman digambar (mencegah kedipan).
+    try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth >= 1024) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+</script>
 
 <div class="min-h-screen flex">
     {{-- Overlay Mobile --}}
@@ -113,9 +117,10 @@
         {{-- Topbar Glassmorphism --}}
         <header class="glass-topbar sticky top-0 z-20 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0">
-                <button type="button" onclick="toggleSidebar()"
-                        class="lg:hidden w-10 h-10 rounded-full bg-[#F6F1EC] border border-[#E5DCD5] text-[#613F27] flex items-center justify-center hover:bg-[#EAE1D9] transition">
-                    <i class="ri-menu-2-line text-lg"></i>
+                <button type="button" id="sidebar-toggle" onclick="toggleSidebar()"
+                        aria-controls="app-sidebar" aria-expanded="true" aria-label="Sembunyikan menu" title="Sembunyikan menu"
+                        class="w-10 h-10 rounded-full bg-[#F6F1EC] border border-[#E5DCD5] text-[#613F27] flex items-center justify-center hover:bg-[#EAE1D9] transition cursor-pointer">
+                    <i id="sidebar-toggle-icon" class="ri-menu-fold-line text-lg"></i>
                 </button>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-lg font-bold text-[#4A2F1C] truncate">
@@ -181,12 +186,40 @@
 </div>
 
 <script>
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+
+    // Sinkronkan ikon & label tombol dengan keadaan sidebar saat ini.
+    function syncSidebarToggle() {
+        const btn = document.getElementById('sidebar-toggle');
+        const icon = document.getElementById('sidebar-toggle-icon');
+        const open = desktopMq.matches
+            ? !document.body.classList.contains('sidebar-collapsed')
+            : !document.getElementById('app-sidebar').classList.contains('-translate-x-full');
+        btn.setAttribute('aria-expanded', String(open));
+        const label = open ? 'Sembunyikan menu' : 'Tampilkan menu';
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+        icon.className = (open ? 'ri-menu-fold-line' : 'ri-menu-unfold-line') + ' text-lg';
+    }
+
     function toggleSidebar() {
+        // Desktop: sembunyikan/tampilkan sidebar dan ingat pilihannya.
+        if (desktopMq.matches) {
+            const collapsed = document.body.classList.toggle('sidebar-collapsed');
+            try { localStorage.setItem('sidebar', collapsed ? 'hidden' : 'shown'); } catch (e) {}
+            syncSidebarToggle();
+            return;
+        }
+        // Mobile: geser masuk/keluar dengan overlay (perilaku lama).
         const sidebar = document.getElementById('app-sidebar');
         const overlay = document.getElementById('sidebar-overlay');
         sidebar.classList.toggle('-translate-x-full');
         overlay.classList.toggle('hidden');
+        syncSidebarToggle();
     }
+
+    desktopMq.addEventListener('change', syncSidebarToggle);
+    syncSidebarToggle();
 </script>
 
 @stack('scripts')
